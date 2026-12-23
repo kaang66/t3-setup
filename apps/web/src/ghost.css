@@ -1,0 +1,366 @@
+/* The plain look: near-black ground, dark glass, liquid chrome edges. Kept apart from index.css so
+   upstream merges stay clean. Every rule is limited to the standard theme; a theme picked in
+   Settings sets data-theme-id and keeps its own material. */
+
+html:not(.dark):not([data-theme-id]) {
+  --background: #f3f4f6;
+  --foreground: #16191d;
+  --card-foreground: #16191d;
+  --popover-foreground: #16191d;
+  --primary: #2b3037;
+  --primary-foreground: #f6f7f9;
+  --secondary: #e9ebee;
+  --secondary-foreground: #23272d;
+  --muted: #e9ebee;
+  --muted-foreground: #59606a;
+  --message-surface: #e2e5e9;
+  --accent: #e4e7ea;
+  --accent-foreground: #16191d;
+  --border: #d3d7dc;
+  --input: #bcc2c9;
+  --sidebar-row-hover: #eef0f2;
+
+  --chrome-high: rgb(98 106 117);
+  --chrome-mid: rgb(150 158 168);
+  --chrome-low: rgb(198 203 210);
+  --chrome-fill: linear-gradient(#59616c, #343a42 46%, #1b1f24 50%, #2b3037 74%, #454c56);
+  --pane-sheen: linear-gradient(112deg, rgb(255 255 255 / 45%) 24%, transparent 24.2%);
+  /* On paper the same pieces are printed as a negative: black glass on silver. */
+  --ghost-stage-ground: radial-gradient(90% 75% at 52% 38%, #171310, #0b0906);
+  --ghost-stage-filter: invert(1) hue-rotate(180deg);
+}
+
+html.dark:not([data-theme-id]) {
+  --background: #0a0b0d;
+  --surface-raised: #1a1d22;
+  --foreground: #eceef1;
+  --card: #14171b;
+  --card-foreground: #eceef1;
+  --popover: #171a1f;
+  --popover-foreground: #eceef1;
+  --primary: #cdd2d9;
+  --primary-foreground: #0d0f12;
+  --secondary-foreground: #eceef1;
+  --muted-foreground: #a0a6af;
+  --accent: rgb(226 232 240 / 7%);
+  --accent-foreground: #f6f7f9;
+  --message-surface: #1f2329;
+  --border: rgb(214 222 232 / 11%);
+  --input: rgb(214 222 232 / 17%);
+  /* The figure's shimmer, for the few places that signal something. */
+  --info: #8fb9cf;
+  --info-foreground: #a9cfe2;
+  --update-foreground: #d3c3e6;
+  --terminal-cursor: #cdd2d9;
+  --terminal-selection-background: rgb(205 210 217 / 25%);
+
+  --ring: #b9c0c9;
+  --chrome-high: rgb(226 231 237 / 58%);
+  --chrome-mid: rgb(190 198 208 / 26%);
+  --chrome-low: rgb(190 198 208 / 9%);
+  /* Polished steel with its horizon low and light, so a dark label stays readable on it. */
+  --chrome-fill: linear-gradient(#fdfdfe, #dde2e8 42%, #a7afba 54%, #bcc4ce 72%, #eef1f5);
+  --pane-sheen: linear-gradient(112deg, rgb(236 242 248 / 4%) 24%, transparent 24.2%);
+  --ghost-stage-ground: radial-gradient(90% 75% at 52% 38%, #141821, #08090c 62%, #050607);
+  --glass-blur: 20px;
+}
+
+html:not(.dark):not([data-theme-id]) [data-app-sidebar] {
+  --background: #f3f4f6;
+  --foreground: #16191d;
+  --muted-foreground: #59606a;
+  --border: #d3d7dc;
+  --input: #bcc2c9;
+  --sidebar: #e6e8ec;
+  --sidebar-foreground: #16191d;
+  --sidebar-muted-foreground: #59606a;
+  --sidebar-control-surface: #dadde2;
+  --sidebar-row-hover: #eef0f2;
+  --sidebar-border: #d3d7dc;
+}
+
+html.dark:not([data-theme-id]) [data-app-sidebar] {
+  --background: #0d0f12;
+  --foreground: #eceef1;
+  --card: #121418;
+  --accent: #21252b;
+  --muted: #1a1d22;
+  --muted-foreground: #a0a6af;
+  --border: rgb(214 222 232 / 11%);
+  --secondary-label: #8f959e;
+  --sidebar-row-hover: rgb(206 216 228 / 5%);
+  --sidebar-row-active: rgb(206 216 228 / 9%);
+  --sidebar-row-selected: rgb(206 216 228 / 6%);
+}
+
+html:not([data-theme-id]),
+html:not([data-theme-id]) [data-ghost-lead] {
+  /* One run of light along an edge: bright where the metal turns, dark between. */
+  --chrome-edge: linear-gradient(
+    104deg,
+    var(--chrome-edge-high),
+    var(--chrome-edge-mid) 7%,
+    var(--chrome-edge-low) 20% 46%,
+    var(--chrome-edge-mid) 55%,
+    var(--chrome-edge-high) 61%,
+    var(--chrome-edge-low) 67% 86%,
+    var(--chrome-edge-mid)
+  );
+  /* The contrast slider strengthens these the way it strengthens every other border. */
+  --chrome-edge-high: color-mix(
+    in srgb,
+    var(--chrome-high),
+    var(--foreground) var(--appearance-contrast-border-boost)
+  );
+  --chrome-edge-mid: color-mix(
+    in srgb,
+    var(--chrome-mid),
+    var(--foreground) var(--appearance-contrast-border-boost)
+  );
+  --chrome-edge-low: color-mix(
+    in srgb,
+    var(--chrome-low),
+    var(--foreground) var(--appearance-contrast-border-boost)
+  );
+  --ghost-glass-opacity: max(25%, calc(100% - (100% - var(--glass-opacity)) * 1.8));
+
+  /* Clearer glass than stock at the same slider position; 100% stays opaque. */
+  & body {
+    --glass-opacity: var(--ghost-glass-opacity);
+  }
+}
+
+@media (forced-colors: none) {
+  html:not([data-theme-id]) {
+    & :is(.dialog-glass, .dropdown-glass):is(.relative, .absolute, .fixed, .isolate) {
+      border-color: transparent;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 1px solid;
+        border-radius: inherit;
+        pointer-events: none;
+      }
+    }
+
+    &
+      :is(
+        [data-slot="composer-host"],
+        [data-chat-composer-main-surface],
+        :is(.dialog-glass, .dropdown-glass):is(.relative, .absolute, .fixed, .isolate)
+      )::after {
+      border-color: transparent;
+      background: var(--chrome-edge) border-box;
+      mask:
+        linear-gradient(#000 0 0) padding-box exclude,
+        linear-gradient(#000 0 0);
+      box-shadow: none;
+    }
+
+    & :is(button, a):is(.bg-primary, .bg-message-action):not(:disabled) {
+      border-color: transparent;
+      background-image: var(--chrome-fill);
+      background-origin: border-box;
+      box-shadow: none;
+    }
+
+    & :is(button, a):is(.bg-primary, .bg-message-action):not(:disabled):hover {
+      filter: brightness(1.08);
+    }
+  }
+}
+
+/* The app's macOS window shows the blurred wallpaper behind it (vibrancy, DesktopWindow.ts). The two
+   big surfaces let it shimmer through; everything on top of them keeps its own fill. On other
+   desktops the window is solid in the theme's ground, so the same rules change nothing there. */
+html.electron:not(.electron-windows):not([data-theme-id]) {
+  &,
+  & body {
+    /* Beats the inline color useTheme writes for the browser chrome. */
+    background-color: transparent !important;
+  }
+
+  & [data-app-sidebar] [data-slot="sidebar-inner"] {
+    background-color: color-mix(in srgb, var(--sidebar) 70%, transparent);
+  }
+
+  & [data-slot="sidebar-inset"] {
+    background-color: color-mix(in srgb, var(--background) 82%, transparent);
+  }
+
+  /* The chat view paints the ground a second time inside the main area, which would cover it. */
+  & [data-slot="sidebar-inset"] > .bg-background,
+  & [data-slot="sidebar-inset"] :is([data-chat-header], [data-workspace-area="conversation"]) {
+    background-color: transparent;
+  }
+}
+
+/* The divider between sidebar and page is a polished chrome bar. */
+@media (forced-colors: none) {
+  html:not([data-theme-id]) [data-app-sidebar] [data-slot="sidebar-container"] {
+    border-right-color: transparent;
+  }
+
+  html:not([data-theme-id]) [data-app-sidebar] [data-slot="sidebar-inner"] {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 -1px 0 auto;
+      z-index: 1;
+      width: 2px;
+      background: linear-gradient(
+        180deg,
+        transparent,
+        #6b727c 6%,
+        #f3f5f7 18%,
+        #4b525b 30%,
+        #d6dbe0 44%,
+        #3a4048 58%,
+        #eef1f4 72%,
+        #5b626b 86%,
+        transparent
+      );
+      box-shadow: 0 0 6px rgb(230 236 242 / 12%);
+      pointer-events: none;
+    }
+  }
+}
+
+/* Grok leads: the app keeps its look; only the mark and the task field turn red.
+   The dashboard field while Grok mode is on, the chat field of a thread Grok runs, and a red
+   seam on that thread's row in the sidebar, so a glance tells who is in charge. */
+html[data-ghost-modus="grok"]:not([data-theme-id]) .ghost-composer,
+html:not([data-theme-id]) [data-ghost-lead="grok"] [data-chat-composer-main-surface="true"] {
+  --primary: #c8161b;
+  --primary-foreground: #fff;
+  --ring: #c8161b;
+  --border: rgb(200 22 27 / 40%);
+  --chrome-high: rgb(214 40 44 / 80%);
+  --chrome-mid: rgb(200 22 27 / 50%);
+  --chrome-low: rgb(200 22 27 / 22%);
+  border-color: rgb(200 22 27 / 45%);
+  background-color: color-mix(in srgb, #c8161b 7%, var(--card));
+}
+
+/* Black lacquer with a red-hot rim, on the dashboard and in every chat Grok runs. A chat in light
+   mode keeps its light field, whose controls are dark, and takes only the rim. */
+@media (forced-colors: none) {
+  html[data-ghost-modus="grok"]:not([data-theme-id]) .ghost-composer,
+  html.dark:not([data-theme-id])
+    [data-ghost-lead="grok"]
+    [data-chat-composer-main-surface="true"][data-chat-composer-main-surface] {
+    background-color: rgb(12 3 4 / 66%);
+    background-image: linear-gradient(180deg, rgb(255 60 50 / 10%), transparent 46%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 150 140 / 34%),
+      inset 0 -18px 40px -22px rgb(255 26 26 / 45%),
+      0 18px 60px -22px rgb(255 20 20 / 55%);
+    color: #f6eceb;
+  }
+
+  /* On a light page the lacquer has to be solid, and what sits on it reads as in the dark. */
+  html[data-ghost-modus="grok"]:not([data-theme-id], .dark) .ghost-composer {
+    --background: #140506;
+    --card: #1d0a0b;
+    --popover: #1d0a0b;
+    --contrast-foreground: #f6eceb;
+    --contrast-muted-foreground: rgb(246 210 206 / 70%);
+    --accent: rgb(255 120 110 / 14%);
+    --contrast-accent-foreground: #f6eceb;
+    background-color: rgb(16 4 5 / 96%);
+  }
+
+  html[data-ghost-modus="grok"]:not([data-theme-id]) .ghost-composer::after,
+  html:not([data-theme-id])
+    [data-ghost-lead="grok"]
+    [data-chat-composer-main-surface="true"][data-chat-composer-main-surface]::after {
+    background: conic-gradient(
+        from 210deg,
+        #3a0608,
+        #ff6a5e 12%,
+        #a11216 24%,
+        #1c0304 38%,
+        #ff3a30 52%,
+        #4d080a 66%,
+        #ffb0a6 82%,
+        #3a0608
+      )
+      border-box;
+    opacity: 0.85;
+  }
+}
+
+html:not([data-theme-id]) [data-app-sidebar] li[data-ghost-lead="grok"] {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 4px auto 4px 0;
+    width: 2px;
+    background: #ff2a24;
+    box-shadow: 0 0 6px rgb(255 42 36 / 70%);
+    pointer-events: none;
+  }
+}
+
+/* The mark goes dark under a red rim. */
+html[data-ghost-modus="grok"]:not([data-theme-id]) img[data-ghost-logo] {
+  filter: brightness(0.55) contrast(1.2) drop-shadow(0 0 2px rgb(255 26 26 / 80%));
+}
+
+@media (forced-colors: none) {
+  html:not([data-theme-id]) {
+    /* Bubble buttons: a lit top edge and a dark lip under the metal, like a pressed key. */
+    & :is(button, a):is(.bg-primary, .bg-message-action):not(:disabled) {
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 40%),
+        inset 0 -1px 0 rgb(0 0 0 / 30%);
+    }
+  }
+}
+
+/* Chat text stands closer than upstream, for less scrolling. Every theme. */
+.chat-markdown.leading-relaxed {
+  line-height: 1.45;
+}
+
+.chat-markdown :is(p, ul, ol, blockquote) {
+  margin-block: 0.5rem;
+}
+
+/* What each place holds: a calendar, a safe, a folder, a paper. A look
+   brings its own strip through --look-glyphs. */
+.ghost-glyph {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  margin: -0.25rem;
+  background: var(--look-glyphs, url("./assets/ghost-design/glyphs.webp")) 0 0 / 400% 100%;
+
+  &[data-glyph="vault"] {
+    background-position-x: calc(100% / 3);
+  }
+
+  &[data-glyph="works"] {
+    background-position-x: calc(200% / 3);
+  }
+
+  &[data-glyph="report"] {
+    background-position-x: 100%;
+  }
+}
+
+/* The projects' pictures, in the order of GHOST_PICTURES. */
+.ghost-project-picture {
+  background: var(--look-projects, url("./assets/ghost-design/projects.webp")) 0 0 / 2000% 100%;
+}
+
+html:not(.dark) :is(.ghost-glyph, .ghost-project-picture) {
+  filter: brightness(0.78) contrast(1.15);
+}

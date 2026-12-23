@@ -1,0 +1,147 @@
+/* The user's own look, built from their pictures. The server reads it from the assistant folder's
+   Look and ownLook.ts puts it on <html> as --own-* and --look-* properties; the first block turns a
+   handful of colors into the whole palette, the second paints the pictures. It is a dark look of the
+   standard theme: in light mode and under any other theme the plain look stays. The look's own
+   look.css comes after this file and may override everything here. */
+
+html.dark[data-ghost-design="own"]:not([data-theme-id]) {
+  --background: var(--own-background, #0a0b0d);
+  --surface-raised: var(--own-surface, #1a1d22);
+  --foreground: var(--own-text, #eceef1);
+  --card: color-mix(in srgb, var(--surface-raised) 72%, var(--background));
+  --card-foreground: var(--foreground);
+  --popover: color-mix(in srgb, var(--surface-raised) 85%, var(--background));
+  --popover-foreground: var(--foreground);
+  --primary: var(--own-accent, #cdd2d9);
+  --primary-foreground: var(--own-accentText, #0d0f12);
+  --secondary-foreground: var(--foreground);
+  --muted-foreground: var(--own-quietText, #a0a6af);
+  --accent: color-mix(in srgb, var(--primary) 10%, transparent);
+  --accent-foreground: var(--foreground);
+  --message-surface: var(--own-message, #1f2329);
+  --border: color-mix(in srgb, var(--primary) 15%, transparent);
+  --input: color-mix(in srgb, var(--primary) 22%, transparent);
+  --ring: var(--primary);
+  --terminal-cursor: var(--primary);
+  --terminal-selection-background: color-mix(in srgb, var(--primary) 25%, transparent);
+  --chrome-high: color-mix(in srgb, var(--primary) 62%, transparent);
+  --chrome-mid: color-mix(in srgb, var(--primary) 28%, transparent);
+  --chrome-low: color-mix(in srgb, var(--primary) 11%, transparent);
+  --chrome-fill: var(--primary);
+  --pane-sheen: none;
+  --ghost-stage-ground: var(--background);
+
+  --look-side-ground: var(--own-sidebar, #0d0f12);
+  --look-seam: color-mix(in srgb, var(--primary) 55%, #000);
+  --look-seam-width: 2px;
+  --look-rim: color-mix(in srgb, var(--primary) 45%, transparent);
+  --look-line: var(--primary);
+  --look-dots: var(--primary-foreground);
+  --look-dots-halo: transparent;
+  --look-thumb: var(--primary);
+  --look-thumb-text: var(--primary-foreground);
+}
+
+html.dark[data-ghost-design="own"]:not([data-theme-id]) {
+  & [data-app-sidebar] {
+    --background: var(--look-side-ground);
+    --sidebar: var(--look-side-ground);
+    --foreground: inherit;
+    --card: color-mix(in srgb, var(--look-side-ground) 88%, #fff);
+    --muted: color-mix(in srgb, var(--look-side-ground) 90%, #fff);
+    --accent: color-mix(in srgb, var(--look-side-ground) 86%, #fff);
+  }
+
+  & img[data-ghost-logo="mark"] {
+    content: var(--look-mark, normal);
+  }
+
+  & img[data-ghost-logo="figure"] {
+    content: var(--look-figure, normal);
+    /* Lifts it off a ground made of the same stuff. */
+    filter: drop-shadow(0 3px 14px rgb(0 0 0 / 85%));
+  }
+
+  /* While Grok leads, the figure stands in the dark with a red rim. */
+  &[data-ghost-modus="grok"] img[data-ghost-logo] {
+    filter: grayscale(1) brightness(0.55) contrast(1.25) drop-shadow(0 0 2px rgb(255 60 50 / 80%));
+  }
+
+  @media (forced-colors: none) {
+    & .ghost-stage > .ghost-stage-swirl {
+      background: var(--look-stage) var(--look-stage-at, 50% 50%) / cover no-repeat;
+    }
+
+    /* A small window puts the day in front of the motif, so that corner falls into shadow. */
+    @container (max-width: 57rem) {
+      & .ghost-stage:not([data-bare]) > .ghost-stage-swirl {
+        background:
+          radial-gradient(37rem 28rem at 100% 0, rgb(0 0 0 / 80%) 50%, transparent),
+          var(--look-stage) var(--look-stage-at-small, var(--look-stage-at, 50% 50%)) / cover
+            no-repeat;
+      }
+    }
+
+    & .ghost-stage[data-bare] > .ghost-stage-swirl {
+      background-image: var(--look-chat);
+      opacity: 1;
+    }
+
+    & [data-app-sidebar] .surface-grain {
+      background-image: var(--look-sidebar), var(--surface-grain);
+    }
+
+    & [data-app-sidebar] [data-slot="sidebar-inner"] {
+      &::after {
+        right: calc(var(--look-seam-width) / -2);
+        width: var(--look-seam-width);
+        background: var(--look-seam);
+        box-shadow: none;
+      }
+
+      &::before {
+        display: none;
+      }
+    }
+
+    & :is(.ghost-disc, .ghost-vault-empty)::before {
+      width: var(--look-report-width, 6.75rem);
+      aspect-ratio: var(--look-report-ratio, 4 / 5);
+      background-image: var(--look-report);
+      box-shadow: var(--look-report-shadow, 0 6px 16px rgb(0 0 0 / 55%));
+    }
+
+    & .ghost-vault-empty::before {
+      width: min(calc(var(--look-report-width, 6.75rem) * 2.4), 70%);
+    }
+
+    & .ghost-rule {
+      border-image: linear-gradient(
+          90deg,
+          transparent,
+          color-mix(in srgb, var(--look-line) 55%, transparent) 15% 82%,
+          transparent
+        )
+        1;
+    }
+
+    &:not([data-ghost-modus="grok"]) {
+      --ghost-thumb: var(--look-thumb);
+      --ghost-thumb-light: inset 0 1px 0 rgb(255 255 255 / 30%), 0 2px 6px rgb(0 0 0 / 55%);
+      --ghost-thumb-text: var(--look-thumb-text);
+
+      & .ghost-composer {
+        background-color: color-mix(in srgb, var(--card) 80%, transparent);
+      }
+
+      & .ghost-composer.ghost-pane::after {
+        background: var(--look-rim) border-box;
+      }
+
+      & .ghost-composer button[type="submit"] {
+        --ghost-dots: var(--look-dots);
+        --ghost-dots-halo: var(--look-dots-halo);
+      }
+    }
+  }
+}

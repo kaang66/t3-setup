@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>community.t3setup.calendar</string>
+  <key>CFBundleName</key><string>AssistantCalendar</string>
+  <key>CFBundleExecutable</key><string>AssistantCalendar</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>LSUIElement</key><true/>
+  <key>NSCalendarsFullAccessUsageDescription</key><string>Shows your calendar on the home page of your assistant.</string>
+  <key>NSCalendarsUsageDescription</key><string>Shows your calendar on the home page of your assistant.</string>
+</dict>
+</plist>
