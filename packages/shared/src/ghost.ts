@@ -13,6 +13,8 @@ export const GHOST = {
   recoveryDirName: "t3-setup-recovery",
   /** The only icon source: replace this 1024px PNG and rebuild. */
   iconPng: "assets/ghost/icon-1024.png",
+  /** Made from the PNG above, for the Windows program. */
+  iconIco: "assets/ghost/icon.ico",
   updatesOff:
     "This app does not update itself. Download the new version from the same place you got this one.",
   notice:

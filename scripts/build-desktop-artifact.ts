@@ -4140,7 +4140,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
     {
       macIconPng: path.join(repoRoot, GHOST.iconPng),
       linuxIconPng: path.join(repoRoot, iconAssets.linuxIconPng),
-      windowsIconIco: path.join(repoRoot, iconAssets.windowsIconIco),
+      windowsIconIco: path.join(repoRoot, GHOST.iconIco),
     },
     options.verbose,
   );
