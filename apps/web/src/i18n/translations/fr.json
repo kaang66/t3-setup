@@ -15974,6 +15974,7 @@
   "9ca3838bae48cb8e": [["name"], " is not ready yet: set up ", ["agent"], " above."],
   "0751aa1ea17fb677": "What it does",
   "418b319790539d66": "Look",
+  "486da875b177cece": "The home page in this design: a banknote on black leather",
   "7a25f0c33b1bae6f": [
     "Unofficial: built on the open source of ",
     ["upstream"],
@@ -17305,6 +17306,10 @@
   "38ff308512d3af84": "The look you have now is kept in the folder Look/earlier.",
   "d393be310dce4f5d": "Choose here, then the app builds itself. You can change everything later.",
   "0aa179f559e34248": "This one plans and hands work to the others. Pick several and you can switch between them on the home page.",
+  "d93261d44099cf79": "Use my design as it is, or make your own from pictures you like.",
+  "d0cf0f4f519302ba": "Use my design",
+  "0e78f32b5cf15cdc": "Make your own",
+  "9885f5ad053be545": "It is on right away. You can still change it or build your own later.",
   "9d569d701fd468ec": "Build the look",
   "a2b07b498f479cfa": "Build my app",
   "59ddfd45e033619f": "Save and build",

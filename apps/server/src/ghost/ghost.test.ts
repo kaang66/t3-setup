@@ -14,7 +14,8 @@ import {
   parseHealth,
   parseTodos,
 } from "./dashboardParsers.ts";
-import { checkLookCss, lookTokens } from "./look.ts";
+import { ghostHelper } from "./home.ts";
+import { checkLookCss, lookTokens, readLook } from "./look.ts";
 import { bundleName, writeAssistantFolder } from "./setup.ts";
 import { ghostPaths, makeDashboard } from "./sources.ts";
 import { listVaultDir, makeVaultIndex, normalizeVaultPath, resolveInVault } from "./vault.ts";
@@ -217,6 +218,13 @@ describe("own look", () => {
       "/* open",
     ])
       expect([css, checkLookCss(css)]).not.toEqual([css, null]);
+  });
+
+  it("ships a finished look that passes its own checks", async () => {
+    const look = await readLook(ghostHelper("ready-look"));
+    expect(look?.problems).toEqual([]);
+    for (const [, name] of look!.css.matchAll(/var\(--look-(extra-[a-z-]+)\)/g))
+      expect(look!.images).toHaveProperty([name!]);
   });
 });
 

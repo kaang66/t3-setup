@@ -16,6 +16,7 @@ import { type LookFiles, readLook } from "./look.ts";
 import {
   draftLook,
   rebrand,
+  takeReadyLook,
   writeAssistantFolder,
   writeLookCommand,
   writeMacControl,
@@ -24,7 +25,7 @@ import {
 export class GhostSetup extends Context.Service<
   GhostSetup,
   {
-    /** Creates the assistant folder and, with photos, a first look. */
+    /** Creates the assistant folder and, if asked for, the shipped look or a first one from photos. */
     readonly prepare: (input: GhostSetupInput) => Effect.Effect<GhostSetupResult, GhostSetupError>;
     /** Null while there is no look; the pictures are paths the caller signs. */
     readonly look: Effect.Effect<LookFiles | null, GhostSetupError>;
@@ -101,8 +102,10 @@ const make = Effect.gen(function* () {
           writeAssistantFolder(home, settings, input.about.trim()),
         );
         yield* setMacControl(settings.features.mac, true);
-        const drafted = input.photos.length > 0;
-        if (drafted) {
+        const drafted = input.readyLook || input.photos.length > 0;
+        if (input.readyLook) {
+          yield* step("Could not put on the look.", () => takeReadyLook(home));
+        } else if (drafted) {
           const initial = [...(settings.appName || settings.ownerName || "A")][0]!.toUpperCase();
           yield* step("Could not build a look from these pictures.", () =>
             draftLook(home, { photos: input.photos, wish: input.wish.trim() }, initial),

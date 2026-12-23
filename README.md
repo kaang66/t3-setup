@@ -28,7 +28,9 @@ Nach der Einrichtung liegt die App unter ihrem neuen Namen im Startmenü und auf
 
 ### Danach
 
-Dann kommt das Einrichtungsfenster. Auswählen, Bilder einfügen, **Meine App bauen**. Das Aussehen baut Claude in etwa zehn Minuten, du kannst die App währenddessen schon benutzen. Wenn alles steht, meldet sie sich und startet einmal neu.
+Dann kommt das Einrichtungsfenster. Auswählen, **Meine App bauen**, fertig.
+
+Beim Design hast du die Wahl: Du übernimmst meins, das ist sofort drin. Oder du machst dir selbst eins und fügst ein paar Bilder ein. Das baut Claude in etwa zehn Minuten, du kannst die App währenddessen schon benutzen. Wenn alles steht, meldet sie sich und startet einmal neu.
 
 ## Was du auswählen kannst
 
@@ -41,7 +43,7 @@ Dann kommt das Einrichtungsfenster. Auswählen, Bilder einfügen, **Meine App ba
 | Spracheingabe (nur Mac) | Option und Leertaste, reden, fertig                                                                 |
 | Gesundheit              | Schritte, Schlaf und Puls vom iPhone, über einen Kurzbefehl. Unter Windows mit „iCloud für Windows“ |
 | Mac steuern (nur Mac)   | Die KI darf in anderen Apps klicken und tippen                                                      |
-| Design                  | Bühne, Farben, Figur und Symbol aus deinen Fotos                                                    |
+| Design                  | Mein Design übernehmen oder eins aus deinen Bildern: Bühne, Farben, Figur und Symbol                |
 
 Immer dabei: To-dos auf der Startseite, Ordner für deine Chats, ein Tresor für Anmeldungen und eine Seite mit allem, was entstanden ist.
 
@@ -77,4 +79,4 @@ sh scripts/ghost/build-app-win.sh 1.0.0   # Windows, liegt danach in release/T3-
 
 ## Lizenz
 
-MIT, siehe [LICENSE](LICENSE). Das Modell zum Freistellen von Bildern (`scripts/ghost/look/subject.onnx`) ist IS-Net aus [DIS](https://github.com/xuebinqin/DIS), Apache 2.0, verkleinert. Name und Zeichen von T3 Code gehören T3 Tools, Inc., siehe [TRADEMARK.md](TRADEMARK.md).
+MIT, siehe [LICENSE](LICENSE). Das Modell zum Freistellen von Bildern (`scripts/ghost/look/subject.onnx`) ist IS-Net aus [DIS](https://github.com/xuebinqin/DIS), Apache 2.0, verkleinert. Das Leder im mitgelieferten Design (`assets/ghost/ready-look`) ist von [ambientCG](https://ambientcg.com), CC0. Name und Zeichen von T3 Code gehören T3 Tools, Inc., siehe [TRADEMARK.md](TRADEMARK.md).

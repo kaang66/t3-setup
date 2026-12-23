@@ -239,13 +239,15 @@ export const GhostSetupInput = Schema.Struct({
   photos: Schema.Array(GhostSetupPhoto).check(Schema.isMaxLength(2)),
   /** One line on what the look should feel like. */
   wish: Schema.String.check(Schema.isMaxLength(1_000)),
+  /** Take the finished look the app ships with; `photos` and `wish` do not count then. */
+  readyLook: Schema.Boolean,
 });
 export type GhostSetupInput = typeof GhostSetupInput.Type;
 
 export const GhostSetupResult = Schema.Struct({
   /** Absolute path of the assistant folder. */
   home: TrimmedNonEmptyString,
-  /** A first look was made from the photos, so there is something to show before an AI refines it. */
+  /** There is a new look to show: the shipped one, or a first draft from the photos for an AI to refine. */
   drafted: Schema.Boolean,
 });
 export type GhostSetupResult = typeof GhostSetupResult.Type;

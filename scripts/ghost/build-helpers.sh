@@ -20,6 +20,7 @@ wait
 cp "$here/mac/mac-control.mjs" "$out/"
 cp -R "$here/look/passes" "$out/passes"
 cp -R "$here/../../assets/ghost/assistant" "$out/assistant"
+cp -R "$here/../../assets/ghost/ready-look" "$out/ready-look"
 cp "$here/look/preview.html" "$out/"
 for file in look AssistantCalendar.app/Contents/MacOS/AssistantCalendar AssistantControl.app/Contents/MacOS/AssistantControl; do
   [ -x "$out/$file" ] || { echo "$file was not built" >&2; exit 1; }

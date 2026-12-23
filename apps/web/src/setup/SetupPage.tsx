@@ -29,6 +29,7 @@ import { SidebarInset } from "../components/ui/sidebar";
 import { Switch } from "../components/ui/switch";
 import { Textarea } from "../components/ui/textarea";
 import { toastManager } from "../components/ui/toast";
+import readyLook from "../assets/ghost-design/ready-look.webp";
 import { Toggle, ToggleGroup } from "../components/ui/toggle-group";
 import { WorkspacePageHeader } from "../components/WorkspacePageHeader";
 import { dashboardSource } from "../dashboard/dashboardSource";
@@ -161,6 +162,8 @@ function SetupForm({
     features: { ...saved.features, ...switched, ...(onMac ? {} : MAC_FEATURES) },
     photos,
     wish: draft.wish ?? "",
+    // Later the look belongs to the user: saving the setup again must not replace it unasked.
+    readyLook: draft.readyLook ?? (firstRun && !lookOnly),
   };
   const change = (next: typeof draft) => setDraft((current) => ({ ...current, ...next }));
 
@@ -168,7 +171,7 @@ function SetupForm({
   const missing =
     leader === null
       ? gt`Sign in to one of the AIs that lead first.`
-      : lookOnly && photos.length === 0
+      : lookOnly && !choices.readyLook && photos.length === 0
         ? gt`Add a picture first.`
         : null;
 
@@ -270,17 +273,48 @@ function SetupForm({
           </>
         )}
         <WelcomeSection title={gt`Look`}>
-          <LookFields
-            photos={photos}
-            onPhotos={(update) =>
-              setDraft((current) => ({
-                ...current,
-                photos: update(current.photos ?? []).slice(0, MAX_PHOTOS),
-              }))
-            }
-            wish={choices.wish}
-            onWish={(wish) => change({ wish })}
-          />
+          <p className="max-w-[56ch] pt-2.5 text-sm">
+            <T>Use my design as it is, or make your own from pictures you like.</T>
+          </p>
+          <ToggleGroup
+            aria-label={gt`Look`}
+            className="mt-3"
+            value={[choices.readyLook ? "ready" : "own"]}
+            onValueChange={(next) => {
+              if (next[0] !== undefined) change({ readyLook: next[0] === "ready" });
+            }}
+          >
+            <Toggle value="ready">
+              <T>Use my design</T>
+            </Toggle>
+            <Toggle value="own">
+              <T>Make your own</T>
+            </Toggle>
+          </ToggleGroup>
+          {choices.readyLook ? (
+            <figure className="mt-4 mb-2 max-w-lg">
+              <img
+                src={readyLook}
+                alt={gt`The home page in this design: a banknote on black leather`}
+                className="w-full border border-border/60"
+              />
+              <figcaption className="mt-2 text-sm text-muted-foreground">
+                <T>It is on right away. You can still change it or build your own later.</T>
+              </figcaption>
+            </figure>
+          ) : (
+            <LookFields
+              photos={photos}
+              onPhotos={(update) =>
+                setDraft((current) => ({
+                  ...current,
+                  photos: update(current.photos ?? []).slice(0, MAX_PHOTOS),
+                }))
+              }
+              wish={choices.wish}
+              onWish={(wish) => change({ wish })}
+            />
+          )}
         </WelcomeSection>
       </div>
 
@@ -593,6 +627,8 @@ function BuildProgress({
 
   const lookLine = (state: StepState | undefined): ReactNode => {
     if (state?.state === "failed") return state.reason;
+    const done = look?.name ? gt`Done: “${{ name: look.name }}”` : gt`Done`;
+    if (state?.state === "done") return done;
     if (run === null || progress === "none") {
       return state?.state === "working" ? gt`First draft from your pictures…` : gt`Waiting`;
     }
@@ -620,7 +656,7 @@ function BuildProgress({
         </>
       );
     }
-    return look?.name ? gt`Done: “${{ name: look.name }}”` : gt`Done`;
+    return done;
   };
 
   const line = (step: BuildStep, state: StepState): ReactNode => {

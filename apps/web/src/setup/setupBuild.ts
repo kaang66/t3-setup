@@ -28,6 +28,8 @@ export interface SetupChoices {
   readonly features: GhostFeatures;
   readonly photos: ReadonlyArray<SetupPhoto>;
   readonly wish: string;
+  /** The finished look the app ships with, instead of one from the photos. */
+  readonly readyLook: boolean;
 }
 
 export type BuildStep = "folder" | "report" | "calendar" | "look" | "health";
@@ -74,12 +76,12 @@ export function pickLookBuilder(
 
 export function buildSteps(choices: SetupChoices, lookOnly: boolean): BuildStep[] {
   if (lookOnly) return ["look"];
-  const { features, photos } = choices;
+  const { features, photos, readyLook } = choices;
   return [
     "folder",
     ...(features.report ? (["report"] as const) : []),
     ...(features.calendar ? (["calendar"] as const) : []),
-    ...(photos.length > 0 ? (["look"] as const) : []),
+    ...(readyLook || photos.length > 0 ? (["look"] as const) : []),
     ...(features.health ? (["health"] as const) : []),
   ];
 }
@@ -152,13 +154,15 @@ export function useSetupBuild(environmentId: EnvironmentId) {
     onStep(first, { state: "working" });
     const { drafted } = await dashboardSource.prepare({
       about: choices.about,
-      photos: [...choices.photos],
+      photos: choices.readyLook ? [] : [...choices.photos],
       wish: choices.wish,
+      readyLook: choices.readyLook,
     });
     if (!lookOnly) onStep("folder", { state: "done" });
     if (drafted) {
       await refreshOwnLook();
       input.onDrafted();
+      if (choices.readyLook) onStep("look", { state: "done" });
     }
 
     const projectId = await chat.project(environmentId);
@@ -188,7 +192,7 @@ export function useSetupBuild(environmentId: EnvironmentId) {
     }
 
     let look: SetupRun["lookThreadId"] = null;
-    if (drafted) {
+    if (drafted && !choices.readyLook) {
       const builder = pickLookBuilder(leader, entries) ?? selection;
       onStep("look", { state: "working" });
       try {

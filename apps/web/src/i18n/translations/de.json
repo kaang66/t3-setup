@@ -16402,6 +16402,7 @@
   "9ca3838bae48cb8e": [["name"], " ist noch nicht bereit: Richte oben ", ["agent"], " ein."],
   "0751aa1ea17fb677": "Was sie macht",
   "418b319790539d66": "Design",
+  "486da875b177cece": "Die Startseite in diesem Design: ein Geldschein auf schwarzem Leder",
   "7a25f0c33b1bae6f": [
     "Inoffiziell: von einer Privatperson auf dem offenen Quelltext von ",
     ["upstream"],
@@ -17713,6 +17714,10 @@
   "38ff308512d3af84": "Dein jetziges Design bleibt im Ordner Look/earlier liegen.",
   "d393be310dce4f5d": "Wähl hier aus, dann baut sich die App selbst um. Alles lässt sich später ändern.",
   "0aa179f559e34248": "Diese KI plant und gibt den anderen Arbeit. Wählst du mehrere, wechselst du auf der Startseite zwischen ihnen.",
+  "d93261d44099cf79": "Übernimm mein Design, so wie es ist, oder mach dir selbst eins aus Bildern, die dir gefallen.",
+  "d0cf0f4f519302ba": "Mein Design übernehmen",
+  "0e78f32b5cf15cdc": "Selber eins machen",
+  "9885f5ad053be545": "Ist sofort drin. Du kannst es später immer noch ändern oder ein eigenes bauen.",
   "9d569d701fd468ec": "Design bauen",
   "a2b07b498f479cfa": "Meine App bauen",
   "59ddfd45e033619f": "Speichern und bauen",

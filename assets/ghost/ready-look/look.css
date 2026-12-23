@@ -1,0 +1,38 @@
+& {
+  --card: #151411;
+  --popover: #191814;
+  --ring: #8fa588;
+  --terminal-selection-background: rgb(143 165 136 / 28%);
+  --border: rgb(226 214 178 / 12%);
+  --input: rgb(226 214 178 / 18%);
+  --chrome-high: rgb(230 222 200 / 52%);
+  --chrome-mid: rgb(180 170 142 / 26%);
+  --chrome-low: rgb(180 170 142 / 9%);
+  --chrome-fill: linear-gradient(#e9e0c3, #d3c79f 42%, #b5a87f 54%, #c5b890 72%, #e4dabb);
+  /* The jacket's zip. */
+  --look-seam: var(--look-extra-zipper) center top / 100% auto repeat-y;
+  --look-seam-width: 10px;
+  --look-rim: linear-gradient(155deg, #d8cda8, #6d6549 32%, #2a2820 58%, #9c926d 84%, #4a4532);
+  --look-line: #b8ad86;
+  --look-dots: #f4ecc9;
+  --look-dots-halo: #2f7a4c;
+  --look-thumb: linear-gradient(#e6dcb8, #cfc299 46%, #b3a67c 54%, #c9bc93);
+  --look-report-shadow: none;
+}
+
+/* The zip's slider hangs on the edge of the sidebar. */
+@media (forced-colors: none) {
+  & [data-app-sidebar] [data-slot="sidebar-inner"]::before {
+    content: "";
+    position: absolute;
+    top: 44%;
+    right: -26px;
+    z-index: 2;
+    display: block;
+    width: 52px;
+    aspect-ratio: 1;
+    background: var(--look-extra-slider) center / contain no-repeat;
+    filter: drop-shadow(0 2px 4px rgb(0 0 0 / 60%));
+    pointer-events: none;
+  }
+}

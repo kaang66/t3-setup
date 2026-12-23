@@ -1,0 +1,16 @@
+{
+  "name": "Twenty",
+  "colors": {
+    "background": "#0a0a09",
+    "surface": "#1e1d19",
+    "sidebar": "#0d0d0c",
+    "text": "#f0ebdd",
+    "quietText": "#aca48f",
+    "accent": "#cfc39d",
+    "accentText": "#14150f",
+    "message": "#1d2a21"
+  },
+  "stagePosition": "30% 28%",
+  "reportRatio": "1 / 1",
+  "reportWidth": "8rem"
+}

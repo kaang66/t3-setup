@@ -147,12 +147,8 @@ export async function writeLookCommand(home: string): Promise<void> {
 /** Files of a look that survive a new one: earlier looks and the tool. */
 const LOOK_KEEP = new Set(["earlier", "tool", ".DS_Store"]);
 
-/** Saves the photos and makes a first look of them. The look before it moves to `earlier`. */
-export async function draftLook(
-  home: string,
-  input: Pick<GhostSetupInput, "photos" | "wish">,
-  initial: string,
-): Promise<void> {
+/** Moves the look before to `earlier` and puts the tool in place for the next one. */
+async function startLook(home: string): Promise<{ readonly look: string; readonly tool: string }> {
   const look = NodePath.join(home, "Look");
   const old = (await NodeFSP.readdir(look).catch(() => [] as string[])).filter(
     (name) => !LOOK_KEEP.has(name),
@@ -183,7 +179,22 @@ export async function draftLook(
   }
   await NodeFSP.copyFile(ghostHelper("preview.html"), NodePath.join(tool, "preview.html"));
   await NodeFSP.cp(ghostHelper("passes"), NodePath.join(tool, "passes"), { recursive: true });
+  return { look, tool };
+}
 
+/** Puts on the finished look the app ships with. */
+export async function takeReadyLook(home: string): Promise<void> {
+  const { look } = await startLook(home);
+  await NodeFSP.cp(ghostHelper("ready-look"), look, { recursive: true });
+}
+
+/** Saves the photos and makes a first look of them. */
+export async function draftLook(
+  home: string,
+  input: Pick<GhostSetupInput, "photos" | "wish">,
+  initial: string,
+): Promise<void> {
+  const { look, tool } = await startLook(home);
   await NodeFSP.mkdir(NodePath.join(look, "photos"));
   const photos = await Promise.all(
     input.photos.map(async ({ mimeType, base64 }, index) => {
