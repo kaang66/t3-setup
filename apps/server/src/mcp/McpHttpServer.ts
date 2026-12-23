@@ -83,6 +83,8 @@ import { PreviewControlsToolkit } from "./toolkits/previewControls/tools.ts";
 import * as PreviewControlsHandlers from "./toolkits/previewControls/handlers.ts";
 import * as TerminalHandlers from "./toolkits/terminal/handlers.ts";
 import { TerminalToolkit } from "./toolkits/terminal/tools.ts";
+import * as NotesHandlers from "./toolkits/notes/handlers.ts";
+import { NotesToolkit } from "./toolkits/notes/tools.ts";
 import * as TresorHandlers from "./toolkits/tresor/handlers.ts";
 import { TresorToolkit } from "./toolkits/tresor/tools.ts";
 import * as FeedbackHandlers from "./toolkits/feedback/handlers.ts";
@@ -1657,6 +1659,8 @@ const layerPreviewControlsRegistration = servedToolkitRegistration(
 
 const layerTerminalToolkit = servedToolkitRegistration(TerminalToolkit, TerminalHandlers.layer);
 
+const layerNotesToolkit = servedToolkitRegistration(NotesToolkit, NotesHandlers.layer);
+
 const layerTresorToolkit = servedToolkitRegistration(TresorToolkit, TresorHandlers.layer);
 
 const layerEnvironmentToolkit = servedToolkitRegistration(
@@ -1767,6 +1771,7 @@ export const layerTools = Layer.mergeAll(
   layerHomeWidgetToolkit,
   layerPreviewControlsRegistration,
   layerTerminalToolkit,
+  layerNotesToolkit,
   layerTresorToolkit,
   layerWorktreeToolkitRegistration,
   layerPullRequestsToolkit,

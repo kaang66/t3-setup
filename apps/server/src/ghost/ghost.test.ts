@@ -16,6 +16,7 @@ import {
 } from "./dashboardParsers.ts";
 import { ghostHelper } from "./home.ts";
 import { checkLookCss, lookTokens, readLook } from "./look.ts";
+import { makeNotesSearch } from "./notesSearch.ts";
 import { bundleName, writeAssistantFolder } from "./setup.ts";
 import { ghostPaths, makeDashboard } from "./sources.ts";
 import { listVaultDir, makeVaultIndex, normalizeVaultPath, resolveInVault } from "./vault.ts";
@@ -243,6 +244,37 @@ describe("assistant folder", () => {
     await writeAssistantFolder(home, settings, "Has a dog.", template);
     expect(read("AGENTS.md")).toBe("My own rules");
     expect(read("Memory/about-me.md")).toMatch(/^Paints walls\.\n[-\d]+: Has a dog\.\n$/);
+  });
+
+  it("finds a passage by meaning, and by keyword inside a compound word", async () => {
+    write("notes/AGENTS.md", "The key rules of the house.");
+    write(
+      "notes/Home.md",
+      "# Flat\nRent is due on the first.\n\n## Spare\nDer Ersatzschlüssel liegt bei Nora.",
+    );
+    write("notes/Trip.md", "We fly to Porto in May.");
+    const root = NodePath.join(temp, "notes");
+    const vault = makeVaultIndex({ root, forbidden: [] });
+    const vectors = NodePath.join(temp, "search/vectors.json");
+    const embed = async (text: string) =>
+      Float32Array.from(/holiday|Porto/.test(text) ? [1, 0] : [0, 1]);
+    const search = makeNotesSearch(root, vault, vectors, embed);
+    expect((await search("holiday", 5))[0]).toMatchObject({
+      path: NodePath.join(root, "Trip.md"),
+      line: 1,
+    });
+    const offline = makeNotesSearch(root, vault, NodePath.join(temp, "none.json"), async () => {
+      throw new Error("no model");
+    });
+    expect(await offline("Schlüssel", 5)).toMatchObject([
+      { path: NodePath.join(root, "Home.md"), heading: "Spare", line: 4 },
+    ]);
+    const seen: string[] = [];
+    await makeNotesSearch(root, vault, vectors, async (text) => {
+      seen.push(text);
+      return embed(text);
+    })("holiday", 5);
+    expect(seen).toEqual(["query: holiday"]);
   });
 
   it("makes names Finder can hold", () => {

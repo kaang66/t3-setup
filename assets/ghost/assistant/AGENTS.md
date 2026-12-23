@@ -32,7 +32,7 @@ Only when `Setup.md` says it is on.
 - `Memory/MEMORY.md` is the index: one line per note, loaded often, so keep it under 12 KB. Details go into a note of their own in `Memory/`.
 - Write down what will still matter in a month: who they are, how they like to work, decisions and why, where things are. Not what a file or the web already says.
 - Before you write a note, look for one that covers it and correct that one. Delete what turned out to be wrong. Use real dates, never "next week".
-- For questions about the past ask the `archivist` agent first, it reads the notes so you do not have to.
+- For questions about the past ask the `archivist` agent first, it knows the notes and keeps them out of your chat. If you have no such agent, call the `notes_search` tool and read only the passage that fits.
 - Never write down passwords, keys, card numbers or what they call private.
 
 ## Files here

@@ -193,6 +193,11 @@ export function makeVaultIndex(options: VaultOptions) {
   }
 
   return {
+    /** Every readable note with its text. */
+    async texts() {
+      return (await all()).flatMap(({ ref, text }) => (text === null ? [] : { ref, text }));
+    },
+
     async recent(limit: number) {
       return (await list())
         .toSorted((a, b) => b.mtimeMs - a.mtimeMs)

@@ -1,5 +1,6 @@
 // oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-date -- plain file work and three macOS tools; GhostSetup wraps each step once
 import * as NodeChildProcess from "node:child_process";
+import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
@@ -45,6 +46,9 @@ export function setupNote(settings: Chosen): string {
   ].join("\n");
 }
 
+/** The archivist of 1.0.x, before the notes search. Nobody edited it if it still has this hash. */
+const FIRST_ARCHIVIST = "03c1ceade67e5ec90a1f31858895661b1653c7d4ffa2d38a6e32fb01df31c970";
+
 /** Copies the shipped folder. Files that are already there belong to the user and stay. */
 export async function writeAssistantFolder(
   home: string,
@@ -60,6 +64,10 @@ export async function writeAssistantFolder(
     );
   const notes = NodePath.join(home, "Memory/about-me.md");
   const known = await NodeFSP.readFile(notes, "utf8").catch(() => null);
+  const archivist = NodePath.join(home, ".claude/agents/archivist.md");
+  const kept = await NodeFSP.readFile(archivist).catch(() => null);
+  if (kept && NodeCrypto.createHash("sha256").update(kept).digest("hex") === FIRST_ARCHIVIST)
+    await NodeFSP.rm(archivist);
   for (const entry of await NodeFSP.readdir(template, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile() || entry.name === ".DS_Store") continue;
     const from = NodePath.join(entry.parentPath, entry.name);

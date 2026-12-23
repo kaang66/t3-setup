@@ -134,6 +134,16 @@ export const GhostVaultSearchInput = Schema.Struct({
 });
 export type GhostVaultSearchInput = typeof GhostVaultSearchInput.Type;
 
+/** One passage the notes search found. */
+export const GhostNotesHit = Schema.Struct({
+  path: Schema.String,
+  heading: Schema.String,
+  line: Schema.Int,
+  modifiedAt: IsoDateTime,
+  text: Schema.String,
+});
+export type GhostNotesHit = typeof GhostNotesHit.Type;
+
 export class GhostDashboardError extends Schema.TaggedError<GhostDashboardError>()(
   "GhostDashboardError",
   {
@@ -153,6 +163,7 @@ export class GhostVaultError extends Schema.TaggedError<GhostVaultError>()("Ghos
     "exists",
     "invalid_name",
     "write_failed",
+    "switched_off",
   ]),
   message: TrimmedNonEmptyString,
   cause: Schema.optional(Schema.Defect()),

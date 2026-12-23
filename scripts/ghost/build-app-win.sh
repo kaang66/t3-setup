@@ -19,6 +19,7 @@ cp scripts/ghost/look/look.mjs scripts/ghost/look/subject.onnx scripts/ghost/loo
 cp -R scripts/ghost/look/passes "$out/passes"
 cp -R assets/ghost/assistant "$out/assistant"
 cp -R assets/ghost/ready-look "$out/ready-look"
+sh scripts/ghost/notes-model.sh "$out"
 T3CODE_DESKTOP_REUSE_RESOURCE_MONITOR=1 node scripts/build-desktop-artifact.ts --platform win \
   --target dir --arch x64 --build-version "${1:-1.0.0}" --output-dir release/win
 mv release/win/win-unpacked "release/win/T3 Setup"

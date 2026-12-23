@@ -37,7 +37,7 @@ Beim Design hast du die Wahl: Du übernimmst meins, das ist sofort drin. Oder du
 |                         |                                                                                                     |
 | ----------------------- | --------------------------------------------------------------------------------------------------- |
 | Wer führt               | Claude, Grok, ChatGPT oder Gemini. Auch mehrere, dann wechselst du auf der Startseite               |
-| Gedächtnis              | Merkt sich Wichtiges in einem Ordner mit einfachen Notizen                                          |
+| Gedächtnis              | Merkt sich Wichtiges in Notizen. Ein eigener Agent (Sonnet) sucht darin und bringt nur die Antwort  |
 | Morgenbericht           | Arbeitet um 4 Uhr nachts und legt dir eine Seite hin. Der Computer muss an sein                     |
 | Kalender (nur Mac)      | Zeigt die Kalender-App deines Macs                                                                  |
 | Spracheingabe (nur Mac) | Option und Leertaste, reden, fertig                                                                 |
@@ -65,8 +65,8 @@ Braucht Node, [Vite+](https://viteplus.dev) (`vp`), Rust und die Xcode Command L
 
 ```sh
 vp install
-sh scripts/ghost/build-app.sh 1.0.1       # Mac, liegt danach in release/app
-sh scripts/ghost/build-app-win.sh 1.0.1   # Windows, liegt danach in release/T3-Setup-Windows.zip
+sh scripts/ghost/build-app.sh 1.0.2       # Mac, liegt danach in release/app
+sh scripts/ghost/build-app-win.sh 1.0.2   # Windows, liegt danach in release/T3-Setup-Windows.zip
 ```
 
 ## For an AI working in this repository
@@ -79,4 +79,4 @@ sh scripts/ghost/build-app-win.sh 1.0.1   # Windows, liegt danach in release/T3-
 
 ## Lizenz
 
-MIT, siehe [LICENSE](LICENSE). Das Modell zum Freistellen von Bildern (`scripts/ghost/look/subject.onnx`) ist IS-Net aus [DIS](https://github.com/xuebinqin/DIS), Apache 2.0, verkleinert. Das Leder im mitgelieferten Design (`assets/ghost/ready-look`) ist von [ambientCG](https://ambientcg.com), CC0. Name und Zeichen von T3 Code gehören T3 Tools, Inc., siehe [TRADEMARK.md](TRADEMARK.md).
+MIT, siehe [LICENSE](LICENSE). Das Modell zum Freistellen von Bildern (`scripts/ghost/look/subject.onnx`) ist IS-Net aus [DIS](https://github.com/xuebinqin/DIS), Apache 2.0, verkleinert. Das Modell der Notizsuche ist [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small), MIT, in der verkleinerten Fassung von [Xenova](https://huggingface.co/Xenova/multilingual-e5-small). Das Leder im mitgelieferten Design (`assets/ghost/ready-look`) ist von [ambientCG](https://ambientcg.com), CC0. Name und Zeichen von T3 Code gehören T3 Tools, Inc., siehe [TRADEMARK.md](TRADEMARK.md).

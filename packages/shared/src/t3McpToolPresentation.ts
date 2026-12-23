@@ -427,6 +427,7 @@ const T3_MCP_TOOL_DEFINITIONS = {
   t3_worktree_list: tool(["List", "Listing", "Listed", "workspace branches"], "worktree-list"),
   t3_preview_list: tool(["List", "Listing", "Listed", "preview tabs"], "browser", "browser"),
   terminal_read: tool(["Read", "Reading", "Read", "your terminal"], "environment-read"),
+  notes_search: tool(["Search", "Searching", "Searched", "your notes"], "thread-search"),
   tresor_anmelden: tool(
     ["Sign in", "Signing in", "Signed in", "with the vault"],
     "browser",

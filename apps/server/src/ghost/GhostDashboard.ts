@@ -1,7 +1,11 @@
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- one path join, as in home.ts
+import * as NodePath from "node:path";
+
 import {
   GhostDashboardError,
   GhostVaultError,
   type GhostDashboardSnapshot,
+  type GhostNotesHit,
   type GhostTodo,
   type GhostVaultCreateResult,
   type GhostVaultGraph,
@@ -16,6 +20,8 @@ import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
 import * as ServerSettings from "../serverSettings.ts";
+import { ghostHome } from "./home.ts";
+import { makeNotesSearch } from "./notesSearch.ts";
 import { ghostPaths, makeDashboard, type GhostPaths } from "./sources.ts";
 import { createVaultNote, listVaultDir, saveVaultNote } from "./vault.ts";
 
@@ -38,6 +44,10 @@ export class GhostDashboard extends Context.Service<
       readonly query: string;
       readonly limit: number;
     }) => Effect.Effect<ReadonlyArray<GhostVaultNoteRef>, GhostVaultError>;
+    readonly notesSearch: (input: {
+      readonly query: string;
+      readonly limit: number;
+    }) => Effect.Effect<ReadonlyArray<GhostNotesHit>, GhostVaultError>;
     readonly vaultSave: (input: {
       readonly path: string;
       readonly markdown: string;
@@ -69,18 +79,32 @@ const toDashboardError = (cause: unknown) =>
 
 const make = Effect.gen(function* () {
   const serverSettings = yield* ServerSettings.ServerSettingsService;
-  let current: { key: string; paths: GhostPaths; dashboard: Dashboard } | null = null;
+  let current: {
+    key: string;
+    paths: GhostPaths;
+    dashboard: Dashboard;
+    memory: boolean;
+    notesSearch: ReturnType<typeof makeNotesSearch>;
+  } | null = null;
 
   // Rebuilt only when the notes folder or a switch changes: the dashboard keeps its last snapshot.
   const open = serverSettings.getSettings.pipe(
     Effect.orElseSucceed(() => null),
     Effect.map((settings) => {
       const vaultPath = settings?.ghost.vaultPath ?? "";
-      const { report = true, calendar = true, health = false } = settings?.ghost.features ?? {};
-      const key = [vaultPath, report, calendar, health].join("\n");
+      const {
+        report = true,
+        calendar = true,
+        health = false,
+        memory = true,
+      } = settings?.ghost.features ?? {};
+      const key = [vaultPath, report, calendar, health, memory].join("\n");
       if (current?.key !== key) {
         const paths = ghostPaths(vaultPath);
-        current = { key, paths, dashboard: makeDashboard(paths, { report, calendar, health }) };
+        const dashboard = makeDashboard(paths, { report, calendar, health });
+        const vectorFile = NodePath.join(ghostHome(), ".search/vectors.json");
+        const notesSearch = makeNotesSearch(paths.vault.root, dashboard.vault, vectorFile);
+        current = { key, paths, dashboard, memory, notesSearch };
       }
       return current;
     }),
@@ -116,6 +140,16 @@ const make = Effect.gen(function* () {
     }),
     vaultSearch: Effect.fn("GhostDashboard.vaultSearch")(function* (input) {
       return yield* vault(({ dashboard }) => dashboard.vault.search(input.query, input.limit));
+    }),
+    notesSearch: Effect.fn("GhostDashboard.notesSearch")(function* ({ query, limit }) {
+      return yield* vault(async ({ memory, notesSearch }) => {
+        if (!memory)
+          throw new GhostVaultError({
+            reason: "switched_off",
+            message: "The user switched the memory off in Settings.",
+          });
+        return notesSearch(query, limit);
+      });
     }),
     vaultSave: Effect.fn("GhostDashboard.vaultSave")(function* (input) {
       return yield* vault(({ paths }) => saveVaultNote(paths.vault, input));
