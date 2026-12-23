@@ -1,6 +1,6 @@
 # T3 Setup
 
-Eine App für Mac und Windows, in der Claude, ChatGPT, Gemini und Grok zusammenarbeiten. Beim ersten Start fragt sie dich auf einer Seite, was du haben willst, und baut sich dann selbst um: eigener Name, eigenes Aussehen aus deinen Fotos, eigenes Symbol.
+Eine App für Mac und Windows, in der Claude, ChatGPT, Gemini und Grok zusammenarbeiten. Beim ersten Start fragt sie dich auf einer Seite, was du haben willst, und baut sich dann selbst um: eigener Name, eigenes Aussehen, eigenes Symbol.
 
 **Inoffiziell.** Eine Privatperson hat die App auf dem offenen Quelltext von [T3 Code](https://github.com/pingdotgg/t3code) gebaut. Sie kommt nicht vom T3-Code-Team und wird von dort weder geprüft noch betreut.
 
@@ -8,19 +8,19 @@ Eine App für Mac und Windows, in der Claude, ChatGPT, Gemini und Grok zusammena
 
 - Einen Mac mit Apple-Chip (M1 oder neuer) und macOS 14 oder neuer, oder einen PC mit Windows 10 oder 11 (64 Bit)
 - Ein eigenes Claude-Abo. ChatGPT, Gemini und Grok gehen dazu, müssen aber nicht sein
-- Ein oder zwei Fotos, die du richtig gut findest, möglichst groß und scharf
+- Nur für ein eigenes Design: ein oder zwei Fotos, die du richtig gut findest, möglichst groß und scharf
 
 ## Installieren
 
 ### Mac
 
-1. Unter **Releases** die Datei `T3-Setup.zip` laden und doppelt anklicken.
+1. Unter [Releases](../../releases/latest) die Datei `T3-Setup.zip` laden und doppelt anklicken.
 2. `T3 Setup` in den Ordner **Programme** ziehen.
 3. Beim ersten Start warnt macOS, weil die App nicht bei Apple angemeldet ist. Öffne **Systemeinstellungen → Datenschutz & Sicherheit**, geh nach unten und klick auf **Dennoch öffnen**. Das ist nur einmal nötig.
 
 ### Windows
 
-1. Unter **Releases** die Datei `T3-Setup-Windows.zip` laden.
+1. Unter [Releases](../../releases/latest) die Datei `T3-Setup-Windows.zip` laden.
 2. Rechtsklick auf die Datei, **Alle extrahieren**. Nicht direkt aus der Zip starten.
 3. Im neuen Ordner `T3 Setup.exe` doppelt anklicken. Windows warnt beim ersten Mal, weil die App nicht bei Microsoft angemeldet ist: **Weitere Informationen → Trotzdem ausführen**. Ist die „Intelligente App-Steuerung“ von Windows 11 an, lässt sie die App nicht starten.
 
@@ -65,8 +65,8 @@ Braucht Node, [Vite+](https://viteplus.dev) (`vp`), Rust und die Xcode Command L
 
 ```sh
 vp install
-sh scripts/ghost/build-app.sh 1.0.0       # Mac, liegt danach in release/app
-sh scripts/ghost/build-app-win.sh 1.0.0   # Windows, liegt danach in release/T3-Setup-Windows.zip
+sh scripts/ghost/build-app.sh 1.0.1       # Mac, liegt danach in release/app
+sh scripts/ghost/build-app-win.sh 1.0.1   # Windows, liegt danach in release/T3-Setup-Windows.zip
 ```
 
 ## For an AI working in this repository
