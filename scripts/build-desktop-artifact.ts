@@ -3337,6 +3337,10 @@ export const stageWindowsServerSidecar = Effect.fn("stageWindowsServerSidecar")(
   );
 
   yield* pruneOnnxBindings(serverStageDir, "win", input.arch);
+  // pnpm's own records hold the builder's home folder.
+  for (const record of [".modules.yaml", ".pnpm-workspace-state-v1.json"]) {
+    yield* fs.remove(path.join(serverStageDir, "node_modules", record), { force: true });
+  }
   yield* Effect.log("[desktop-artifact] Packing server.asar...");
   yield* fs.makeDirectory(path.dirname(input.asarPath), { recursive: true });
   yield* packWindowsServerAsar({
