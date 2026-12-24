@@ -276,6 +276,7 @@ import * as WorkspaceEntries from "./workspace/WorkspaceEntries.ts";
 import * as GhostDashboard from "./ghost/GhostDashboard.ts";
 import * as GhostSetup from "./ghost/GhostSetup.ts";
 import * as GhostWorks from "./ghost/GhostWorks.ts";
+import { listDictations } from "./ghost/dictations.ts";
 import * as WorkspaceFolders from "./workspace/WorkspaceFolders.ts";
 import * as LayoutCommandApprovalWrites from "./workspace/LayoutCommandApprovalWrites.ts";
 import * as TaskFolders from "./workspace/TaskFolders.ts";
@@ -1308,6 +1309,7 @@ const GHOST_WS_RPC_TAGS = [
   WS_METHODS.ghostSetupPrepare,
   WS_METHODS.ghostSetupLook,
   WS_METHODS.ghostSetupRebrand,
+  WS_METHODS.ghostDictationsList,
 ] as const;
 const GhostWsRpcGroup = pickServerWsRpcGroup(GHOST_WS_RPC_TAGS);
 
@@ -3309,6 +3311,7 @@ const layerGhostWsRpc = GhostWsRpcGroup.toLayer(
     const ghost = yield* GhostDashboard.GhostDashboard;
     const works = yield* GhostWorks.GhostWorks;
     const setup = yield* GhostSetup.GhostSetup;
+    const { stateDir } = yield* ServerConfig.ServerConfig;
     return GhostWsRpcGroup.of({
       [WS_METHODS.ghostDashboardSnapshot]: () => ghost.snapshot,
       [WS_METHODS.ghostDashboardRefresh]: () => ghost.refresh,
@@ -3339,6 +3342,7 @@ const layerGhostWsRpc = GhostWsRpcGroup.toLayer(
         return { ...look, images: Object.fromEntries(images) };
       }),
       [WS_METHODS.ghostSetupRebrand]: () => setup.rebrand,
+      [WS_METHODS.ghostDictationsList]: () => listDictations(stateDir),
     });
   }),
 );

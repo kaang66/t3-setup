@@ -16,6 +16,18 @@
       ]
     },
     {
+      "bundles": ["desktop"],
+      "license": "MIT",
+      "name": "OpenWhispr (fn key and system audio on the Mac)",
+      "sourceUrl": "https://github.com/OpenWhispr/openwhispr",
+      "generatedNotices": [
+        {
+          "licenseId": "MIT",
+          "copyrights": ["Copyright (c) 2024 OpenWhispr Team"]
+        }
+      ]
+    },
+    {
       "bundles": ["desktop", "mobile", "web"],
       "license": "MIT",
       "name": "GitHub gemoji alias data",

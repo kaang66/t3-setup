@@ -64,5 +64,9 @@ export function createGhostDashboardEnvironmentAtoms<R, E>(
       label: "environment-data:ghost-setup:rebrand",
       tag: WS_METHODS.ghostSetupRebrand,
     }),
+    dictations: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:ghost-dictations:list",
+      tag: WS_METHODS.ghostDictationsList,
+    }),
   };
 }

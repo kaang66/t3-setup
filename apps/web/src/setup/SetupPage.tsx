@@ -422,7 +422,11 @@ function FeatureRows({
       gt`Works at 4 a.m. and has one page ready. Your computer must be on.`,
     ],
     ["calendar", gt`Calendar`, gt`Shows the Calendar app of this Mac. macOS asks once.`],
-    ["voice", gt`Voice`, gt`Option and Space, say it, done.`],
+    [
+      "voice",
+      gt`Voice`,
+      gt`Press fn and speak, the text appears where you type. fn and M records a meeting.`,
+    ],
     [
       "health",
       gt`Health`,

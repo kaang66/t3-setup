@@ -246,7 +246,7 @@ const runStubbedDesktop = (stub: StubbedDesktop) =>
           Layer.mock(ElectronTheme.ElectronTheme, {}),
           Layer.mock(ElectronWindow.ElectronWindow, {}),
           Layer.mock(MacPermissions.MacPermissions, {}),
-          Layer.mock(AppleSpeech.AppleSpeech, {}),
+          Layer.mock(AppleSpeech.AppleSpeech, { helperPath: undefined }),
           Layer.mock(LoopbackTunnel.LoopbackTunnel, {}),
           Layer.mock(Tresor.Tresor, {}),
           Layer.mock(PreviewManager.PreviewManager, {

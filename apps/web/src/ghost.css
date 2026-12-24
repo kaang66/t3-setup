@@ -337,10 +337,10 @@ html[data-ghost-modus="grok"]:not([data-theme-id]) img[data-ghost-logo] {
 /* What each place holds: a calendar, a safe, a folder, a paper. A look
    brings its own strip through --look-glyphs. */
 .ghost-glyph {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.375rem;
+  height: 1.375rem;
   flex: none;
-  margin: -0.25rem;
+  margin: -0.1875rem;
   background: var(--look-glyphs, url("./assets/ghost-design/glyphs.webp")) 0 0 / 400% 100%;
 
   &[data-glyph="vault"] {
@@ -353,6 +353,11 @@ html[data-ghost-modus="grok"]:not([data-theme-id]) img[data-ghost-logo] {
 
   &[data-glyph="report"] {
     background-position-x: 100%;
+  }
+
+  /* Not in the strip: looks people already built have only four signs. */
+  &[data-glyph="dictations"] {
+    background: var(--look-microphone, url("./assets/ghost-design/dictations.webp")) 0 0 / 100% 100%;
   }
 }
 

@@ -235,6 +235,7 @@ const RPC_AGGREGATES = {
   [WS_METHODS.ghostSetupPrepare]: "ghost",
   [WS_METHODS.ghostSetupLook]: "ghost",
   [WS_METHODS.ghostSetupRebrand]: "ghost",
+  [WS_METHODS.ghostDictationsList]: "ghost",
   [WS_METHODS.workspaceListFolders]: "workspace",
   [WS_METHODS.workspaceScanFolders]: "workspace",
   [WS_METHODS.workspaceTaskFolder]: "workspace",

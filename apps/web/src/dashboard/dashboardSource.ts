@@ -106,6 +106,10 @@ export const dashboardSource = {
     call((environmentId) =>
       runAtomCommand(appAtomRegistry, ghost.works, { environmentId, input: {} }, QUIET),
     ),
+  dictations: () =>
+    call((environmentId) =>
+      runAtomCommand(appAtomRegistry, ghost.dictations, { environmentId, input: {} }, QUIET),
+    ),
 };
 
 /** Runs `retry` when the server comes back, for a page that shows a failed read. */

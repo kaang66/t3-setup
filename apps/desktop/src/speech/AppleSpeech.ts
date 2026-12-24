@@ -64,6 +64,8 @@ function encodeSpeechWav(pcmBytes: Uint8Array): Uint8Array {
 export class AppleSpeech extends Context.Service<
   AppleSpeech,
   {
+    /** The native tool; it also listens for the fn key and records system audio. */
+    readonly helperPath: string | undefined;
     readonly supportedLocales: Effect.Effect<readonly string[]>;
     readonly prepare: (locale: string) => Effect.Effect<DesktopAppleSpeechResult>;
     readonly transcribe: (
@@ -177,6 +179,7 @@ export const layer = Layer.effect(
     }, preparePermit.withPermits(1));
 
     return AppleSpeech.of({
+      helperPath: helper,
       supportedLocales,
       prepare: Effect.fn("AppleSpeech.prepare")(function* (locale) {
         return yield* yield* getPendingPrepare(locale);

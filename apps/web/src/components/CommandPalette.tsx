@@ -82,6 +82,7 @@ import {
   SettingsIcon,
   MonitorIcon,
   FilesIcon,
+  MicIcon,
   NotebookTextIcon,
   PinIcon,
   PinOffIcon,
@@ -128,7 +129,7 @@ import {
   copyPromptLink,
   promptLinkRepositoryOf,
 } from "./promptLinks/copyPromptLink";
-import { updateClientSettings, useClientSettings } from "../hooks/useSettings";
+import { updateClientSettings, useClientSettings, usePrimarySettings } from "../hooks/useSettings";
 import { useStableCallback } from "../hooks/useStableCallback";
 import { readLocalApi } from "../localApi";
 import { desktopLocalBackendId } from "../connection/desktopLocal";
@@ -553,6 +554,7 @@ function OpenCommandPaletteDialog(props: {
   const boringSidebarEnabled = useClientSettings((settings) =>
     settings.labsWarningAccepted ? settings.boringSidebarEnabled : null,
   );
+  const voice = usePrimarySettings((settings) => settings.ghost.features.voice);
   const moveWorkspace = useAtomCommand(projectEnvironment.moveThreadWorkspace, {
     reportFailure: false,
   });
@@ -2167,6 +2169,20 @@ function OpenCommandPaletteDialog(props: {
         await navigate({ to: "/works" });
       },
     },
+    ...(voice
+      ? [
+          {
+            kind: "action",
+            value: "action:dictations",
+            searchTerms: ["dictations", "diktate", "diktat", "voice", "transcripts", "aufnahmen"],
+            title: gt`Open dictations`,
+            icon: <MicIcon className={ITEM_ICON_CLASS} />,
+            run: async () => {
+              await navigate({ to: "/dictations" });
+            },
+          } as const,
+        ]
+      : []),
   );
 
   for (const direction of [1, -1] as const) {

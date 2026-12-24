@@ -40,7 +40,7 @@ Beim Design hast du die Wahl: Du übernimmst meins, das ist sofort drin. Oder du
 | Gedächtnis              | Merkt sich Wichtiges in Notizen. Ein eigener Agent (Sonnet) sucht darin und bringt nur die Antwort  |
 | Morgenbericht           | Arbeitet um 4 Uhr nachts und legt dir eine Seite hin. Der Computer muss an sein                     |
 | Kalender (nur Mac)      | Zeigt die Kalender-App deines Macs                                                                  |
-| Spracheingabe (nur Mac) | Option und Leertaste, reden, fertig                                                                 |
+| Spracheingabe (nur Mac) | fn drücken und reden, der Text steht dort, wo du tippst. Nimmt auch Meetings auf                    |
 | Gesundheit              | Schritte, Schlaf und Puls vom iPhone, über einen Kurzbefehl. Unter Windows mit „iCloud für Windows“ |
 | Mac steuern (nur Mac)   | Die KI darf in anderen Apps klicken und tippen                                                      |
 | Design                  | Mein Design übernehmen oder eins aus deinen Bildern: Bühne, Farben, Figur und Symbol                |
@@ -48,6 +48,18 @@ Beim Design hast du die Wahl: Du übernimmst meins, das ist sofort drin. Oder du
 Immer dabei: To-dos auf der Startseite, Ordner für deine Chats, ein Tresor für Anmeldungen und eine Seite mit allem, was entstanden ist.
 
 Alles lässt sich später ändern: **Einstellungen → Einrichtung öffnen**. Oder du sagst es im Chat, zum Beispiel „mach die Startseite dunkler“.
+
+## Sprache (nur Mac)
+
+- **fn**: Diktat. Der Text wird in jeder App dort eingefügt, wo du gerade tippst. Nochmal fn beendet es.
+- **fn und M**: Meeting aufnehmen, dein Mikrofon und den Ton vom Mac. Der Text landet als Notiz im Ordner `Meetings`.
+- **Option und Leertaste**: Aufgabe sprechen, die App erledigt sie.
+
+Alte Diktate stehen in der Seitenleiste unter **Diktate**, ein Klick kopiert sie. Nur die App muss offen sein. Für Diktate und Meetings brauchst du OpenWhispr nicht mehr. Läuft es noch, beende es, sonst hören beide auf fn.
+
+Deutsch und Englisch versteht die App immer, auch gemischt. Andere Sprachen wählst du über das Symbol in der Menüleiste.
+
+Die Sprache wird auf deinem Mac erkannt, nichts davon geht ins Internet. Das Modell dafür (rund 900 MB) lädt die App nach der Einrichtung einmal herunter. fn und der Mac-Ton im Meeting brauchen macOS 26, sonst startet Option, Umschalt und Leertaste das Diktat. macOS fragt nach **Mikrofon**, **Bedienungshilfen** und beim ersten Meeting nach dem **Systemaudio**. Nach jeder neuen Version musst du das neu erlauben.
 
 ## Wo deine Sachen liegen
 
@@ -65,8 +77,8 @@ Braucht Node, [Vite+](https://viteplus.dev) (`vp`), Rust und die Xcode Command L
 
 ```sh
 vp install
-sh scripts/ghost/build-app.sh 1.0.2       # Mac, liegt danach in release/app
-sh scripts/ghost/build-app-win.sh 1.0.2   # Windows, liegt danach in release/T3-Setup-Windows.zip
+sh scripts/ghost/build-app.sh 1.0.3       # Mac, liegt danach in release/app
+sh scripts/ghost/build-app-win.sh 1.0.3   # Windows, liegt danach in release/T3-Setup-Windows.zip
 ```
 
 ## For an AI working in this repository
@@ -79,4 +91,4 @@ sh scripts/ghost/build-app-win.sh 1.0.2   # Windows, liegt danach in release/T3-
 
 ## Lizenz
 
-MIT, siehe [LICENSE](LICENSE). Das Modell zum Freistellen von Bildern (`scripts/ghost/look/subject.onnx`) ist IS-Net aus [DIS](https://github.com/xuebinqin/DIS), Apache 2.0, verkleinert. Das Modell der Notizsuche ist [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small), MIT, in der verkleinerten Fassung von [Xenova](https://huggingface.co/Xenova/multilingual-e5-small). Das Leder im mitgelieferten Design (`assets/ghost/ready-look`) ist von [ambientCG](https://ambientcg.com), CC0. Name und Zeichen von T3 Code gehören T3 Tools, Inc., siehe [TRADEMARK.md](TRADEMARK.md).
+MIT, siehe [LICENSE](LICENSE). Das Modell zum Freistellen von Bildern (`scripts/ghost/look/subject.onnx`) ist IS-Net aus [DIS](https://github.com/xuebinqin/DIS), Apache 2.0, verkleinert. Das Modell der Notizsuche ist [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small), MIT, in der verkleinerten Fassung von [Xenova](https://huggingface.co/Xenova/multilingual-e5-small). Die fn-Taste und der Mac-Ton für Meetings bauen auf [OpenWhispr](https://github.com/OpenWhispr/openwhispr) auf, MIT. Das Leder im mitgelieferten Design (`assets/ghost/ready-look`) ist von [ambientCG](https://ambientcg.com), CC0. Name und Zeichen von T3 Code gehören T3 Tools, Inc., siehe [TRADEMARK.md](TRADEMARK.md).

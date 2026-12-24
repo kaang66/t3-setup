@@ -14,6 +14,7 @@ import { usePrimarySettings } from "../hooks/useSettings";
 export function GhostSidebarLinks() {
   const pathname = useLocation({ select: (location) => location.pathname });
   const calendar = usePrimarySettings((settings) => settings.ghost.features.calendar);
+  const voice = usePrimarySettings((settings) => settings.ghost.features.voice);
   const report = usePrimarySettings((settings) => settings.ghost.features.report);
   const { isMobile, setOpenMobile } = useSidebarMobile();
   const closeMobileSidebar = () => {
@@ -24,7 +25,7 @@ export function GhostSidebarLinks() {
       <SidebarMenuItem>
         {/* Home leads and Report closes the list, so the way back is not mistaken for the report. */}
         <SidebarMenuButton
-          className="h-10 text-base font-medium text-foreground"
+          className="h-9 text-base font-medium text-foreground"
           isActive={pathname === "/dashboard"}
           render={<Link to="/dashboard" hash="" onClick={closeMobileSidebar} />}
         >
@@ -43,6 +44,7 @@ export function GhostSidebarLinks() {
       {calendar ? (
         <SidebarMenuItem>
           <SidebarMenuButton
+            className="h-7"
             isActive={pathname === "/calendar"}
             render={<Link to="/calendar" onClick={closeMobileSidebar} />}
           >
@@ -55,6 +57,7 @@ export function GhostSidebarLinks() {
       ) : null}
       <SidebarMenuItem>
         <SidebarMenuButton
+          className="h-7"
           isActive={pathname === "/vault"}
           render={<Link to="/vault" onClick={closeMobileSidebar} />}
         >
@@ -66,6 +69,7 @@ export function GhostSidebarLinks() {
       </SidebarMenuItem>
       <SidebarMenuItem>
         <SidebarMenuButton
+          className="h-7"
           isActive={pathname === "/works"}
           render={<Link to="/works" onClick={closeMobileSidebar} />}
         >
@@ -75,10 +79,25 @@ export function GhostSidebarLinks() {
           </span>
         </SidebarMenuButton>
       </SidebarMenuItem>
+      {voice ? (
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            className="h-7"
+            isActive={pathname === "/dictations"}
+            render={<Link to="/dictations" onClick={closeMobileSidebar} />}
+          >
+            <span aria-hidden className="ghost-glyph" data-glyph="dictations" />
+            <span>
+              <T>Dictations</T>
+            </span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      ) : null}
       {report ? (
         <SidebarMenuItem>
           {/* Last night's report sits on the dashboard; this jumps straight to it. */}
           <SidebarMenuButton
+            className="h-7"
             render={<Link to="/dashboard" hash="report" onClick={closeMobileSidebar} />}
           >
             <span aria-hidden className="ghost-glyph" data-glyph="report" />

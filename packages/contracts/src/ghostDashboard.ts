@@ -301,3 +301,21 @@ export class GhostSetupError extends Schema.TaggedError<GhostSetupError>()("Ghos
   message: TrimmedNonEmptyString,
   cause: Schema.optional(Schema.Defect()),
 }) {}
+
+/** What the voice agent wrote down; the desktop app adds one JSON line per recording. */
+export const GhostDictation = Schema.Struct({
+  at: IsoDateTime,
+  text: Schema.String,
+});
+export type GhostDictation = typeof GhostDictation.Type;
+
+/** In the server's state folder, which the desktop app shares. */
+export const GHOST_DICTATIONS_FILE = "dictations.jsonl";
+
+export class GhostDictationsError extends Schema.TaggedError<GhostDictationsError>()(
+  "GhostDictationsError",
+  {
+    message: TrimmedNonEmptyString,
+    cause: Schema.optional(Schema.Defect()),
+  },
+) {}

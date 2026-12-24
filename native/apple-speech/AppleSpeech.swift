@@ -1,6 +1,8 @@
 // t3-apple-speech available                      -> {"value":"en-US,fr-FR,..."}
 // t3-apple-speech prepare <locale>               -> {"value":"en-US"}  (resolved locale)
 // t3-apple-speech transcribe <locale> <wav-path> -> {"value":"..."}    (transcript)
+// t3-apple-speech fn-key <state-path>            -> see FnKey.swift
+// t3-apple-speech system-audio                  -> see SystemAudio.swift
 // Exit codes are consumed by AppleSpeech.ts; failures print one message line to stderr.
 
 import Foundation
@@ -24,6 +26,10 @@ struct AppleSpeech {
         try write(try await AppleSpeechEngine.prepare(arguments[1]))
       case ("transcribe", 3):
         try write(try await AppleSpeechEngine.transcribe(arguments[1], file: URL(fileURLWithPath: arguments[2])))
+      case ("fn-key", 2):
+        FnKey.listen(statePath: arguments[1])
+      case ("system-audio", 1):
+        recordSystemAudio()
       default:
         fail(.usage, "Unknown command.")
       }

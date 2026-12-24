@@ -18,6 +18,7 @@
   --look-dots-halo: #2f7a4c;
   --look-thumb: linear-gradient(#e6dcb8, #cfc299 46%, #b3a67c 54%, #c9bc93);
   --look-report-shadow: none;
+  --look-microphone: var(--look-extra-microphone);
 }
 
 /* The zip's slider hangs on the edge of the sidebar. */

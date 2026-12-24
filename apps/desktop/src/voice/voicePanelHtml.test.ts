@@ -11,6 +11,7 @@ it("closes a microphone that is granted only after the recording was cancelled",
   let contexts = 0;
   const script = VOICE_PANEL_HTML.split("<script>")[1]!.split("</script>")[0]!;
   NodeVM.runInNewContext(script, {
+    document: { getElementById: () => ({ addEventListener: () => undefined }) },
     window: {
       ghostVoice: {
         send: () => undefined,
@@ -23,7 +24,6 @@ it("closes a microphone that is granted only after the recording was cancelled",
     AudioContext: function () {
       contexts++;
     },
-    clearInterval: () => undefined,
   });
   handle({ cmd: "record" });
   handle({ cmd: "abort" });

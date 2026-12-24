@@ -3016,6 +3016,8 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
           "T3 Code captures the active window when you use the window capture shortcut.",
         NSCameraUsageDescription:
           "T3 Code lets commands run by terminals and coding agents use the camera.",
+        NSAudioCaptureUsageDescription:
+          "This app records the sound of a call when you start a meeting recording.",
         NSMicrophoneUsageDescription:
           "T3 Code lets commands run by terminals and coding agents use the microphone.",
         NSAppleEventsUsageDescription:

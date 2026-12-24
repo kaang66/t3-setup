@@ -1,16 +1,30 @@
 /** Pure parts of the voice agent, kept apart from Electron so they can be tested. */
 
-export type VoiceLanguage = "de-DE" | "en-US";
+/** German and English are always heard; any other language is heard once it is chosen. */
+export const MAIN_LANGUAGES = ["de-DE", "en-US"] as const;
 
 export const VOICE_LANGUAGES: ReadonlyArray<{
-  readonly locale: VoiceLanguage;
+  readonly locale: string;
   readonly label: string;
 }> = [
   { locale: "de-DE", label: "Deutsch" },
   { locale: "en-US", label: "English" },
+  { locale: "ar-SA", label: "العربية" },
+  { locale: "es-ES", label: "Español" },
+  { locale: "fr-FR", label: "Français" },
+  { locale: "it-IT", label: "Italiano" },
+  { locale: "nl-NL", label: "Nederlands" },
+  { locale: "pl-PL", label: "Polski" },
+  { locale: "pt-PT", label: "Português" },
+  { locale: "ru-RU", label: "Русский" },
+  { locale: "tr-TR", label: "Türkçe" },
+  { locale: "uk-UA", label: "Українська" },
+  { locale: "zh-CN", label: "中文" },
+  { locale: "ja-JP", label: "日本語" },
+  { locale: "ko-KR", label: "한국어" },
 ];
 
-export function defaultVoiceLanguage(preferred: ReadonlyArray<string>): VoiceLanguage {
+export function defaultVoiceLanguage(preferred: ReadonlyArray<string>): string {
   const first = preferred.find((locale) => /^(de|en)\b/i.test(locale)) ?? "";
   return /^en\b/i.test(first) ? "en-US" : "de-DE";
 }

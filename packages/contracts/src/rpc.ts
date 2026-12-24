@@ -120,6 +120,8 @@ import {
   GhostVaultCreateInput,
   GhostVaultCreateResult,
   GhostVaultGraph,
+  GhostDictation,
+  GhostDictationsError,
   GhostWork,
   GhostWorksError,
   GhostLook,
@@ -593,6 +595,7 @@ export const WS_METHODS = {
   ghostSetupPrepare: "ghostSetup.prepare",
   ghostSetupLook: "ghostSetup.look",
   ghostSetupRebrand: "ghostSetup.rebrand",
+  ghostDictationsList: "ghostDictations.list",
 
   filesystemBrowse: "filesystem.browse",
   workspaceListFolders: "workspace.listFolders",
@@ -2026,6 +2029,12 @@ const WsGhostWorksListRpc = Rpc.make(WS_METHODS.ghostWorksList, {
   error: Schema.Union([GhostWorksError, EnvironmentAuthorizationError]),
 });
 
+const WsGhostDictationsListRpc = Rpc.make(WS_METHODS.ghostDictationsList, {
+  payload: Schema.Struct({}),
+  success: Schema.Array(GhostDictation),
+  error: Schema.Union([GhostDictationsError, EnvironmentAuthorizationError]),
+});
+
 const WsFilesystemBrowseRpc = Rpc.make(WS_METHODS.filesystemBrowse, {
   payload: FilesystemBrowseInput,
   success: FilesystemBrowseResult,
@@ -3095,6 +3104,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsGhostSetupPrepareRpc,
   WsGhostSetupLookRpc,
   WsGhostSetupRebrandRpc,
+  WsGhostDictationsListRpc,
   WsWorkspaceListFoldersRpc,
   WsWorkspaceScanFoldersRpc,
   WsWorkspaceTaskFolderRpc,

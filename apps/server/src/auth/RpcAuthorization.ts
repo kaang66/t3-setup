@@ -223,6 +223,7 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.ghostSetupPrepare]: AuthFilesystemWriteScope,
   [WS_METHODS.ghostSetupLook]: AuthFilesystemReadScope,
   [WS_METHODS.ghostSetupRebrand]: AuthFilesystemWriteScope,
+  [WS_METHODS.ghostDictationsList]: AuthFilesystemReadScope,
   [WS_METHODS.workspaceListFolders]: AuthFilesystemReadScope,
   // The command text comes out of a file in the project folder.
   [WS_METHODS.workspaceLayoutCommands]: AuthFilesystemReadScope,
