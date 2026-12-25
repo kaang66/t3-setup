@@ -79,8 +79,8 @@ Braucht Node, [Vite+](https://viteplus.dev) (`vp`), Rust und die Xcode Command L
 
 ```sh
 vp install
-sh scripts/ghost/build-app.sh 1.0.3       # Mac, liegt danach in release/app
-sh scripts/ghost/build-app-win.sh 1.0.3   # Windows, liegt danach in release/T3-Setup-Windows.zip
+sh scripts/ghost/build-app.sh 1.0.4       # Mac, liegt danach in release/app
+sh scripts/ghost/build-app-win.sh 1.0.4   # Windows, liegt danach in release/T3-Setup-Windows.zip
 ```
 
 ## For an AI working in this repository
