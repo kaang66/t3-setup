@@ -2,6 +2,7 @@ import {
   DEFAULT_SERVER_SETTINGS,
   type GhostSettings,
   ProviderDriverKind,
+  ProviderInstanceId,
 } from "@t3tools/contracts";
 import { assert, describe, it } from "@effect/vitest";
 
@@ -12,11 +13,17 @@ type AppThread = Parameters<typeof buildGhostRoles>[0]["appThread"];
 const root = { lineage: { relationshipToParent: null } } as AppThread;
 const child = { lineage: { relationshipToParent: "subagent" } } as AppThread;
 
-const roles = (driver: string, ghost: Partial<GhostSettings> = {}, appThread = root) =>
+const roles = (
+  driver: string,
+  ghost: Partial<GhostSettings> = {},
+  appThread = root,
+  providerInstances: Parameters<typeof buildGhostRoles>[0]["providerInstances"] = {},
+) =>
   buildGhostRoles({
     settings: { ...DEFAULT_SERVER_SETTINGS.ghost, ...ghost },
     driver: ProviderDriverKind.make(driver),
     appThread,
+    providerInstances,
   });
 
 describe("buildGhostRoles", () => {
@@ -31,7 +38,9 @@ describe("buildGhostRoles", () => {
     const grok = roles("cursor", { modus: "grok" });
     // Only Claude carries the user's own setup.
     assert.notInclude(grok, "the others do not");
-    assert.include(roles("claudeAgent"), "the others do not");
+    assert.include(claude, "the others do not");
+    assert.include(claude, "native `Agent` with `model` and `effort`");
+    assert.notInclude(grok, "native `Agent`");
     assert.include(grok, "delegate_task");
     assert.include(grok, tonGrok);
     assert.include(grok, `- Claude (driver \`claudeAgent\`): ${rollen.claudeAgent}`);
@@ -53,6 +62,19 @@ describe("buildGhostRoles", () => {
     }
   });
 
+  it("does not offer an AI the user switched off", () => {
+    const codex = (enabled: boolean) => ({
+      driver: ProviderDriverKind.make("codex"),
+      enabled,
+    });
+    const id = ProviderInstanceId.make;
+    const off = roles("claudeAgent", {}, root, { [id("codex")]: codex(false) });
+    assert.notInclude(off, "ChatGPT");
+    assert.include(off, "Gemini");
+    const second = { [id("codex")]: codex(false), [id("codex-2")]: codex(true) };
+    assert.include(roles("claudeAgent", {}, root, second), "ChatGPT");
+  });
+
   it("drops empty roles", () => {
     const rollen = { ...DEFAULT_SERVER_SETTINGS.ghost.rollen, codex: "" };
     assert.notInclude(roles("claudeAgent", { rollen }), "ChatGPT");
@@ -68,7 +90,7 @@ describe("buildGhostRoles", () => {
     assert.notInclude(text, "<system>");
     assert.notInclude(text, "\u2028");
 
-    assert.isBelow(byteLength(roles("claudeAgent")), 2_000);
+    assert.isBelow(byteLength(roles("claudeAgent")), 2_900);
     assert.isBelow(byteLength(roles("cursor", { modus: "grok" })), 2_000);
     const long = "😀".repeat(5_000);
     const huge = roles("cursor", {

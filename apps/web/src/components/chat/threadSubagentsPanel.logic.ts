@@ -1,11 +1,13 @@
 import type { ThreadStructure } from "@t3tools/client-runtime/state/models";
-import type { RuntimeSubagent } from "@t3tools/client-runtime/state/subagentRuntime";
+import { formatSubagentDisplayTitle } from "@t3tools/client-runtime/state/subagent-display";
+import { promptTitle, type RuntimeSubagent } from "@t3tools/client-runtime/state/subagentRuntime";
 import {
   isSubagentShellActive,
   resolveOverviewSubagentStopTarget,
   resolveShellReconciledSubagentTiming,
   type OverviewSubagentStopTarget,
   type SubagentShellTimingSource,
+  type ThreadSubagentOverviewRow,
 } from "@t3tools/client-runtime/state/thread-subagents";
 import { resolveActiveThreadRun } from "@t3tools/client-runtime/state/thread-workflows";
 import {
@@ -20,6 +22,34 @@ import {
 import * as DateTime from "effect/DateTime";
 
 export type PanelSubagentStopTarget = OverviewSubagentStopTarget;
+
+export function nonEmptyTitle(value: string | null | undefined): string | null {
+  const trimmed = value?.trim();
+  return trimmed && trimmed.length > 0 ? trimmed : null;
+}
+
+/** What a row calls its agent and which provider runs it. */
+export function subagentRowIdentity(
+  {
+    subagent,
+    childShell,
+    workflowGroup,
+  }: Pick<ThreadSubagentOverviewRow, "subagent" | "childShell" | "workflowGroup">,
+  fallbackTitle: string,
+) {
+  const title = formatSubagentDisplayTitle(
+    nonEmptyTitle(workflowGroup?.workflow.workflowName) ??
+      nonEmptyTitle(childShell?.title) ??
+      nonEmptyTitle(subagent?.title) ??
+      (subagent && subagent.prompt.trim().length > 0 ? promptTitle(subagent.prompt) : null) ??
+      fallbackTitle,
+  );
+  const childSelection =
+    subagent?.origin === "app_owned" ? childShell?.modelSelection : subagent?.modelSelection;
+  const providerInstanceId =
+    childSelection?.instanceId ?? subagent?.providerInstanceId ?? childShell?.providerInstanceId;
+  return { title, childSelection, providerInstanceId };
+}
 
 export function toSubagentElapsedInput(input: {
   readonly status: OrchestrationV2TurnItemStatus;

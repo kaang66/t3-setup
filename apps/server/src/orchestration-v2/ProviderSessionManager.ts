@@ -607,12 +607,13 @@ export const layerWithOptions = (
         Option.isNone(serverSettings)
           ? Effect.succeed(input)
           : serverSettings.value.getSettings.pipe(
-              Effect.map(({ ghost }) => ({
+              Effect.map(({ ghost, providerInstances }) => ({
                 ...input,
                 ghostRoles: buildGhostRoles({
                   settings: ghost,
                   driver,
                   appThread: input.appThread,
+                  providerInstances,
                 }),
               })),
               Effect.orElseSucceed(() => input),

@@ -16,7 +16,6 @@ import {
 } from "@t3tools/client-runtime/state/subagent-display";
 import {
   isTerminalSubagentStatus,
-  promptTitle,
   workflowMemberModelSelection,
   type RuntimeSubagent,
 } from "@t3tools/client-runtime/state/subagentRuntime";
@@ -92,7 +91,9 @@ import { phaseElapsed } from "./ThreadLineageWorkflowRow";
 import { ThreadRelationshipIcon, threadRelationshipStatusLabel } from "./ThreadRelationshipIcon";
 import { EnvironmentSubagentAvatar } from "./V2LifecycleRow";
 import {
+  nonEmptyTitle,
   resolvePanelSubagentStopTarget,
+  subagentRowIdentity,
   toSubagentElapsedInput,
   type PanelSubagentStopTarget,
 } from "./threadSubagentsPanel.logic";
@@ -134,11 +135,6 @@ interface PanelCtxValue {
 
 const PanelCtx = createContext<PanelCtxValue | null>(null);
 
-function nonEmptyTitle(value: string | null | undefined): string | null {
-  const trimmed = value?.trim();
-  return trimmed && trimmed.length > 0 ? trimmed : null;
-}
-
 function formatCompactPreview(raw: string | null | undefined): string | null {
   if (!raw) return null;
   const cleaned = raw
@@ -149,7 +145,7 @@ function formatCompactPreview(raw: string | null | undefined): string | null {
   return subagentCardDetail(cleaned.length > 0 ? cleaned : raw);
 }
 
-function focusOpenedPanelThread(parentRef: ScopedThreadRef, childThreadId: ThreadId) {
+export function focusOpenedPanelThread(parentRef: ScopedThreadRef, childThreadId: ThreadId) {
   const kind = sideThreadKindOf(
     readThreadShell(scopeThreadRef(parentRef.environmentId, childThreadId))?.source ?? null,
   );
@@ -461,17 +457,7 @@ function SubagentRowItem(props: {
     );
   }
 
-  const title = formatSubagentDisplayTitle(
-    nonEmptyTitle(workflowGroup?.workflow.workflowName) ??
-      nonEmptyTitle(childShell?.title) ??
-      nonEmptyTitle(subagent?.title) ??
-      (subagent && subagent.prompt.trim().length > 0 ? promptTitle(subagent.prompt) : null) ??
-      gt`Subagent`,
-  );
-  const childSelection =
-    subagent?.origin === "app_owned" ? childShell?.modelSelection : subagent?.modelSelection;
-  const providerInstanceId =
-    childSelection?.instanceId ?? subagent?.providerInstanceId ?? childShell?.providerInstanceId;
+  const { title, childSelection, providerInstanceId } = subagentRowIdentity(row, gt`Subagent`);
   const provider =
     providerInstanceId !== undefined
       ? ctx.providersByInstanceId.get(providerInstanceId)

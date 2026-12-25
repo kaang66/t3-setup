@@ -291,6 +291,7 @@ import {
 } from "./ComposerPrimaryActions";
 import { ComposerFooterPrimaryActions } from "./ComposerFooterControls";
 import { ComposerContextMeter } from "./ComposerContextMeter";
+import { ComposerWorkTree } from "./ComposerWorkTree";
 import { ComposerPendingUserInputPanel } from "./ComposerPendingUserInputPanel";
 import { resolveComposerMenuActiveItemId } from "./composerMenuHighlight";
 import { buildPullRequestReferenceContext } from "../pullRequest/pullRequestDetail.logic";
@@ -5482,6 +5483,13 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                   }
                   className="relative flex min-w-0 flex-1 flex-nowrap items-center justify-end gap-2"
                 >
+                  {activeThreadId !== null ? (
+                    <ComposerWorkTree
+                      key={activeThreadId}
+                      environmentId={environmentId}
+                      threadId={activeThreadId}
+                    />
+                  ) : null}
                   {props.contextWindow ? (
                     <ComposerContextMeter usage={props.contextWindow} />
                   ) : null}

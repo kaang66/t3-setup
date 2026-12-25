@@ -47,6 +47,8 @@ Beim Design hast du die Wahl: Du übernimmst meins, das ist sofort drin. Oder du
 
 Immer dabei: To-dos auf der Startseite, Ordner für deine Chats, ein Tresor für Anmeldungen und eine Seite mit allem, was entstanden ist.
 
+Führt Claude, verteilt es größere Aufgaben selbst an Helfer. Der **Arbeitsbaum** unten im Chat zeigt, wer gerade woran arbeitet, ein Klick öffnet den Helfer.
+
 Alles lässt sich später ändern: **Einstellungen → Einrichtung öffnen**. Oder du sagst es im Chat, zum Beispiel „mach die Startseite dunkler“.
 
 ## Sprache (nur Mac)
